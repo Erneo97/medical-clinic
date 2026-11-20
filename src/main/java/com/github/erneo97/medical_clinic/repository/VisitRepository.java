@@ -12,6 +12,8 @@ import java.util.Optional;
 public interface VisitRepository extends JpaRepository<Visit, Long> {
     List<Visit> findByDoctorIdOrderByStartsAtAsc(Long doctorId);
 
+    List<Visit> findByDoctorIdAndStartsAtAfterOrderByStartsAtAsc(Long doctorId, LocalDateTime now);
+
     List<Visit> findByPatientIdOrderByStartsAtAsc(Long patientId);
 
     boolean existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(

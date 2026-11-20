@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -58,6 +57,12 @@ public class VisitService {
         return visitRepository.findByDoctorIdOrderByStartsAtAsc(doctorId);
     }
 
+    @Transactional(readOnly = true)
+    public List<Visit> findFuterAllByDoctorId(Long doctorId) {
+        userFacade.checkDoctorExistOrThrowException(doctorId);
+        return visitRepository.findByDoctorIdAndStartsAtAfterOrderByStartsAtAsc(doctorId, LocalDateTime.now(clock));
+    }
+
     @Transactional
     public Visit bookVisit(Long id, Long patientId) {
         Visit visit = this.findVisitByIdOrException(id);
@@ -96,19 +101,17 @@ public class VisitService {
     public List<Visit> substitute(Long doctorId, Long substituteId) {
         userFacade.checkDoctorExistOrThrowException(doctorId);
         Doctor doctorSubstitute = userFacade.findDoctorById(substituteId);
-        List<Visit> visits = findAllByDoctorId(doctorId);
+        List<Visit> visits = findFuterAllByDoctorId(doctorId);
         substituteVisitsToDoctor(visits, doctorSubstitute);
         return visits;
     }
 
-
     private void substituteVisitsToDoctor(List<Visit> visits, Doctor doctor) {
         for (Visit visit : visits) {
             checkOverlap(doctor.getId(), visit.getStartsAt(), visit.getEndsAt());
+            log.info("change doctor for visit: {}, old doctor {} new doctor {}",  visit.getId(), visit.getDoctor().getId(), doctor.getId());
             visit.setDoctor(doctor);
-            visitRepository.save(visit);
         }
-        log.info("change visit doctor: {}, old doctor {} new doctor {}",  visits.size(), visits.getFirst().getDoctor().getId(), doctor.getId());
     }
 
     private void validateSlot(LocalDateTime slotStart, LocalDateTime slotEnd) {
