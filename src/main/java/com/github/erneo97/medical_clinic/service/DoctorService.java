@@ -43,9 +43,9 @@ public class DoctorService {
         user.setRole(Role.DOCTOR);
         Doctor newDoctor =  doctorMapper.toDoctor(command);
         newDoctor.setUser(user);
-        Doctor doctor = doctorMapper.toDoctor(command);
-        log.info("utworzono doktora {}", doctor.getId());
-        return doctor;
+        Doctor savedDoctor = doctorRepository.save(newDoctor);
+        log.info("cerated new doctor: {}", savedDoctor.getId());
+        return savedDoctor;
     }
 
     @Transactional
