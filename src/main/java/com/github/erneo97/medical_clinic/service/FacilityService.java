@@ -5,14 +5,14 @@ import com.github.erneo97.medical_clinic.exeption.FacilityNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.FacilityMapper;
 import com.github.erneo97.medical_clinic.model.Facility;
 import com.github.erneo97.medical_clinic.repository.FacilityRepository;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class FacilityService {
     private final FacilityRepository facilityRepository;
     private final FacilityMapper facilityMapper;

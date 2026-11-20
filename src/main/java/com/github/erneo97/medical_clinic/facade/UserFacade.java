@@ -4,11 +4,11 @@ import com.github.erneo97.medical_clinic.model.Doctor;
 import com.github.erneo97.medical_clinic.model.Patient;
 import com.github.erneo97.medical_clinic.service.DoctorService;
 import com.github.erneo97.medical_clinic.service.PatientService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@AllArgsConstructor
 @Service
+@RequiredArgsConstructor
 public class UserFacade {
     private final DoctorService doctorService;
     private final PatientService patientService;
@@ -28,3 +28,4 @@ public class UserFacade {
         return patientService.findById(id);
     }
 }
+

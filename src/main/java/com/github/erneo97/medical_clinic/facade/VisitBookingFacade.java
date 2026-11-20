@@ -12,14 +12,14 @@ import com.github.erneo97.medical_clinic.service.PatientService;
 import com.github.erneo97.medical_clinic.service.VisitService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 
 @Service
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class VisitBookingFacade {
     private final PatientService patientService;
     private final DoctorService doctorService;

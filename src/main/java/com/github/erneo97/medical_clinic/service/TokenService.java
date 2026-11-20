@@ -3,7 +3,7 @@ package com.github.erneo97.medical_clinic.service;
 import com.github.erneo97.medical_clinic.config.JwtConfig;
 import com.github.erneo97.medical_clinic.dto.auth.LoginCommand;
 import com.github.erneo97.medical_clinic.dto.auth.TokenDto;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -18,7 +18,7 @@ import java.time.Instant;
 import java.util.List;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class TokenService {
     private AuthenticationManager authenticationManager;
     private final JwtEncoder jwtEncoder;
