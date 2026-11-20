@@ -134,7 +134,7 @@ class VisitServiceTest {
         assertTrue(exception.getMessage().contains("Visit already exists"));
 
         verify(visitRepository, never()).save(any());
-        verify(doctorService, never()).findDoctorByIdOrThrowException(any());
+        verify(doctorService, never()).getDoctorById(any());
     }
 
     @Test

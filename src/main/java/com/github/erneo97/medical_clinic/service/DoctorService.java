@@ -3,6 +3,7 @@ package com.github.erneo97.medical_clinic.service;
 import com.github.erneo97.medical_clinic.dto.doctor.DoctorCreateCommand;
 import com.github.erneo97.medical_clinic.exeption.DoctorNotFoundException;
 import com.github.erneo97.medical_clinic.exeption.FacilityNotFoundException;
+import com.github.erneo97.medical_clinic.exeption.UserNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.DoctorMapper;
 import com.github.erneo97.medical_clinic.model.Doctor;
 import com.github.erneo97.medical_clinic.model.Facility;
@@ -34,24 +35,26 @@ public class DoctorService {
 
     @Transactional(readOnly = true)
     public Doctor getDoctorById(Long id) {
-        return doctorRepository.getReferenceById(id);
+        return doctorRepository.findById(id)
+                .orElseThrow(() -> new DoctorNotFoundException(id));
     }
 
     @Transactional
     public Doctor create(DoctorCreateCommand command) {
-        User user = userRepository.getReferenceById(command.userId());
+        User user = userRepository.findById(command.userId())
+                .orElseThrow(() -> new UserNotFoundException(command.userId()));
         user.setRole(Role.DOCTOR);
         Doctor newDoctor =  doctorMapper.toDoctor(command);
         newDoctor.setUser(user);
         Doctor savedDoctor = doctorRepository.save(newDoctor);
-        log.info("cerated new doctor: {}", savedDoctor.getId());
+        log.info("Cerated new doctor: {}", savedDoctor.getId());
         return savedDoctor;
     }
 
     @Transactional
     public void deleteDoctorById(Long id) {
         doctorRepository.deleteById(id);
-        log.info("usunieto doktora {}", id);
+        log.info("Remove doctor {}", id);
     }
 
     @Transactional
@@ -60,7 +63,7 @@ public class DoctorService {
         Facility facility = facilityRepository.getReferenceById(facilityId);
         Doctor doctor = doctorRepository.getReferenceById(id);
         doctor.addFacility(facility);
-        log. info("Dodano placowke {} do doktora {}", facility.getId(), doctor.getId());
+        log. info("Add new facility {} for doctor {}", facility.getId(), doctor.getId());
         return doctor;
     }
 
@@ -70,13 +73,7 @@ public class DoctorService {
         Facility facility = facilityRepository.getReferenceById(facilityId);
         Doctor doctor = doctorRepository.getReferenceById(id);
         doctor.removeFacility(facility);
-        log. info("Usunieto placowke {} z doktora {}", facility.getId(), doctor.getId());
-    }
-
-    @Transactional(readOnly = true)
-    public Doctor findDoctorByIdOrThrowException(Long doctorId) {
-        return doctorRepository.findById(doctorId)
-                .orElseThrow(() -> new DoctorNotFoundException(doctorId));
+        log. info("Remove facility {} from doctor {}", facility.getId(), doctor.getId());
     }
 
     @Transactional(readOnly = true)

@@ -25,7 +25,7 @@ public class UserFacade {
     }
 
     public Doctor findDoctorById(Long id){
-        return doctorService.findDoctorByIdOrThrowException(id);
+        return doctorService.getDoctorById(id);
     }
 
     public Patient findPatientById(Long id){
