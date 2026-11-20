@@ -50,7 +50,7 @@ public class VisitService {
         Visit visit = visitMapper.toVisit(command);
         visit.setDoctor(doctor);
         Visit savedVisit = visitRepository.save(visit);
-        log.info("stworzono nowa wizyte {} dla doktora {}; start: {} koniec: {}", savedVisit.getId(), savedVisit.getDoctor().getId(), savedVisit.getStartsAt(), savedVisit.getEndsAt());
+        log.info("create new visit {}, doctor: {}; startsAt: {} endAt: {}", savedVisit.getId(), savedVisit.getDoctor().getId(), savedVisit.getStartsAt(), savedVisit.getEndsAt());
         return savedVisit;
     }
 
@@ -71,7 +71,7 @@ public class VisitService {
             throw new VisitInPastException("The visit has already taken place");
         }
         visit.setPatient(patient);
-        log.info("zarezerwowano wizyte {} przez {}", visit.getId(), visit.getPatient().getId());
+        log.info("visit is booked {} by {}", visit.getId(), visit.getPatient().getId());
         return visit;
     }
 
@@ -85,7 +85,7 @@ public class VisitService {
         LocalDateTime start = day.atStartOfDay();
         LocalDateTime end = day.plusDays(1).atStartOfDay();
         long freeSlots = visitRepository.countFreeSlots(doctorId, start, end);
-        log.debug("liczba wolnych dni {},  dla doktora {}, dnia {}", freeSlots, doctorId, day);
+        log.debug("cont of free days {},  doctor: {}, date: {}", freeSlots, doctorId, day);
         return freeSlots;
     }
 
@@ -127,7 +127,7 @@ public class VisitService {
             visit.setDoctor(doctor);
             visitRepository.save(visit);
         }
-        log.info("zastepstwo: {} wizyt doktroa {} przejmuje {}",  visits.size(), visits.getFirst().getDoctor().getId(), doctor.getId());
+        log.info("change visit doctor: {}, old doctor {} new doctor {}",  visits.size(), visits.getFirst().getDoctor().getId(), doctor.getId());
     }
 
     private void validateSlot(LocalDateTime slotStart, LocalDateTime slotEnd) {
@@ -145,7 +145,7 @@ public class VisitService {
     }
 
     private void checkOverlap(Long doctorId, LocalDateTime start, LocalDateTime end) {
-        log.debug("Sprawdzam nakladanie wizyt dla doktora {}: {} - {}", doctorId, start, end);
+        log.debug("Check whether the visits dates overlap {}: {} - {}", doctorId, start, end);
         if (visitRepository.existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(
                 doctorId, end, start)) {
             throw new VisitOverlapsException(String.format("Visit already exists for Doctor on that time %s - %s", start.toString(), end.toString()));
