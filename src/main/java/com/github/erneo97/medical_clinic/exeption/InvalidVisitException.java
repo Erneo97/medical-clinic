@@ -4,6 +4,6 @@ import org.springframework.http.HttpStatus;
 
 public class InvalidVisitException extends MedicalClinicException {
     public InvalidVisitException(String message) {
-        super(HttpStatus.UNAUTHORIZED, message);
+        super(HttpStatus.CONFLICT, message);
     }
 }
