@@ -41,6 +41,7 @@ public class DoctorController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
     public void deleteDoctor(@PathVariable Long id) {
         doctorService.deleteDoctorById(id);
     }
@@ -57,6 +58,7 @@ public class DoctorController {
 
 
     @DeleteMapping("/{id}/facilities/{facilityId}")
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
     public void removeFacility(@PathVariable Long id, @PathVariable Long facilityId) {
         doctorService.removeFacilityToDoctor(id, facilityId);
     }

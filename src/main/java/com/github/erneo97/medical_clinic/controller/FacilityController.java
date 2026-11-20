@@ -6,6 +6,7 @@ import com.github.erneo97.medical_clinic.mapper.FacilityMapper;
 import com.github.erneo97.medical_clinic.service.FacilityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,6 +29,7 @@ public class FacilityController {
     }
 
     @PostMapping
+    @ResponseStatus(value = HttpStatus.CREATED)
     public FacilityDto createFacility(@Valid @RequestBody CreateFacilityCommand command) {
         return facilityMapper.mapToDto(facilityService.create(command));
     }
