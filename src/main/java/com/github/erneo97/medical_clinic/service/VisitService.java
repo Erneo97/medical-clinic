@@ -11,6 +11,7 @@ import com.github.erneo97.medical_clinic.repository.VisitRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +37,7 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public Page<Visit> findAll(Pageable pageable) {
+        validateSort(pageable.getSort());
         return visitRepository.findAll(pageable);
     }
 
@@ -112,6 +114,17 @@ public class VisitService {
             log.info("change doctor for visit: {}, old doctor {} new doctor {}",  visit.getId(), visit.getDoctor().getId(), doctor.getId());
             visit.setDoctor(doctor);
         }
+    }
+
+    private void validateSort(Sort sort) {
+        sort.stream().iterator().forEachRemaining(order -> {
+            if (!SORTABLE.contains(order.getProperty())) {
+                throw new InvalidSortPropertyException(
+                        order.getProperty(),
+                        SORTABLE
+                );
+            }
+        });
     }
 
     private void validateSlot(LocalDateTime slotStart, LocalDateTime slotEnd) {

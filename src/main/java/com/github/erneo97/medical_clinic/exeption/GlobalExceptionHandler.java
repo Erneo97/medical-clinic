@@ -95,6 +95,13 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR, "Unknown error");
     }
 
+    @ExceptionHandler(InvalidSortPropertyException.class)
+    public ProblemDetail handleInvalidSortProperty(InvalidSortPropertyException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        detail.setTitle("Invalid sort property");
+        return detail;
+    }
+
     private List<Map<String, String>> getListOfFieldErrorsFromException(MethodArgumentNotValidException exception) {
         return exception.getBindingResult()
                 .getFieldErrors()
