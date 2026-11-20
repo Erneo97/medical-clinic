@@ -8,6 +8,7 @@ import com.github.erneo97.medical_clinic.mapper.DoctorMapper;
 import com.github.erneo97.medical_clinic.mapper.VisitMapper;
 import com.github.erneo97.medical_clinic.service.DoctorService;
 import com.github.erneo97.medical_clinic.service.VisitService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +36,7 @@ public class DoctorController {
 
     @PostMapping
     @ResponseStatus(value = HttpStatus.CREATED)
-    public DoctorDto saveDoctor(@RequestBody DoctorCreateCommand command) {
+    public DoctorDto saveDoctor(@Valid @RequestBody DoctorCreateCommand command) {
         return doctorMapper.toDto(doctorService.create(command));
     }
 

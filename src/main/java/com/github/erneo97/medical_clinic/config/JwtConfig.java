@@ -23,7 +23,7 @@ import java.util.UUID;
 
 @Configuration
 public class JwtConfig {
-    public static final String ISSUER = "mediacl-clinic";
+    public static final String ISSUER = "medical-clinic";
 
     private final RSAPublicKey publicKey;
     private final RSAPrivateKey privateKey;
@@ -62,13 +62,5 @@ public class JwtConfig {
         JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(authorities);
         return converter;
-    }
-
-    @Bean
-    AuthenticationManager authenticationManager(UserDetailsService userDetailsService,
-                                                PasswordEncoder passwordEncoder) {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-        provider.setPasswordEncoder(passwordEncoder);
-        return new ProviderManager(provider);
     }
 }

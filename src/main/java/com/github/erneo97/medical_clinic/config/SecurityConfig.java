@@ -5,8 +5,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.*;
@@ -23,7 +27,7 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/doctor").hasRole(Role.ADMIN.getValue())
+                        .requestMatchers(HttpMethod.POST, "/doctors").hasRole(Role.ADMIN.getValue())
                         .requestMatchers(HttpMethod.POST, "/facilities").hasRole(Role.ADMIN.getValue())
                         .requestMatchers(HttpMethod.GET, "/doctors").hasRole(Role.ADMIN.getValue())
                         .requestMatchers(HttpMethod.GET, "/facilities/**").authenticated()
