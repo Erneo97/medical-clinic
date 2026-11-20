@@ -20,6 +20,10 @@ public class UserFacade {
         doctorService.checkDoctorExistOrThrowException(doctorId);
     }
 
+    public void checkPatientExistOrThrowException(Long patientId) {
+        patientService.checkPatientExistOrThrowException(patientId);
+    }
+
     public Doctor findDoctorById(Long id){
         return doctorService.findDoctorByIdOrThrowException(id);
     }

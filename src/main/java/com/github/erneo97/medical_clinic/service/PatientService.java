@@ -3,6 +3,7 @@ package com.github.erneo97.medical_clinic.service;
 import com.github.erneo97.medical_clinic.dto.patient.EditPasswordCommand;
 import com.github.erneo97.medical_clinic.dto.patient.EditPersonalDataCommand;
 import com.github.erneo97.medical_clinic.dto.patient.PatientCreateCommand;
+import com.github.erneo97.medical_clinic.exeption.DoctorNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.PatientMapper;
 import com.github.erneo97.medical_clinic.model.Patient;
 import com.github.erneo97.medical_clinic.model.Role;
@@ -36,7 +37,8 @@ public class PatientService {
 
     @Transactional(readOnly = true)
     public Patient findById(Long id) {
-        return patientRepository.findById(id).orElseThrow(() -> new PatientNotFoundException(id));
+        return patientRepository.findById(id)
+                .orElseThrow(() -> new PatientNotFoundException(id));
     }
 
     @Transactional(readOnly = true)
@@ -84,6 +86,13 @@ public class PatientService {
         patientRepository.findById(id).orElseThrow( () -> new PatientNotFoundException(id) );
         patientRepository.updatePassword(id, passwordEncoder.encode(command.password()));
         log.info("pacjent {} zmienil haslo", id);
+    }
+
+    @Transactional(readOnly = true)
+    public void checkPatientExistOrThrowException(Long patientId) {
+        if( !patientRepository.existsById(patientId)) {
+            throw new PatientNotFoundException(patientId);
+        }
     }
 
     @Transactional

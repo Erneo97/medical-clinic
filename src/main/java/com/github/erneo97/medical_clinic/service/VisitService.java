@@ -56,20 +56,20 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public List<Visit> findAllByDoctorId(Long doctorId) {
-        return visitRepository.findByDoctorId(doctorId);
+        userFacade.checkDoctorExistOrThrowException(doctorId);
+        return visitRepository.findByDoctorIdOrderByStartsAtAsc(doctorId);
     }
 
     @Transactional
     public Visit bookVisit(Long id, Long patientId) {
         Visit visit = this.findVisitByIdOrException(id);
-        Patient patient = userFacade.findPatientById(patientId);
-
         if (!visit.isAvaliable()) {
             throw new VisitAlreadyBookedException("This visit is booked");
         }
         if (visit.isInPastAccordingClock(clock)) {
             throw new VisitInPastException("The visit has already taken place");
         }
+        Patient patient = userFacade.findPatientById(patientId);
         visit.setPatient(patient);
         log.info("visit is booked {} by {}", visit.getId(), visit.getPatient().getId());
         return visit;
@@ -91,14 +91,14 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public List<Visit> getPatientVisit(Long patientId) {
-        return visitRepository.findByPatientId(patientId);
-    }
+        userFacade.checkPatientExistOrThrowException(patientId);
+        return visitRepository.findByPatientIdOrderByStartsAtAsc(patientId);}
 
     @Transactional
     public List<Visit> substitute(Long doctorId, Long substituteId) {
         userFacade.checkDoctorExistOrThrowException(doctorId);
         Doctor doctorSubstitute = userFacade.findDoctorById(substituteId);
-        List<Visit> visits = getSortedVisitsByDoctorId(doctorId);
+        List<Visit> visits = findAllByDoctorId(doctorId);
         substituteVisitsToDoctor(visits, doctorSubstitute);
         return visits;
     }
@@ -112,13 +112,6 @@ public class VisitService {
                 );
             }
         });
-    }
-
-    private List<Visit> getSortedVisitsByDoctorId(Long doctorId) {
-        return visitRepository.findByDoctorId(doctorId)
-                .stream()
-                .sorted(Comparator.comparing(Visit::getStartsAt))
-                .toList();
     }
 
     private void substituteVisitsToDoctor(List<Visit> visits, Doctor doctor) {

@@ -7,11 +7,12 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface VisitRepository extends JpaRepository<Visit, Long> {
-    List<Visit> findByDoctorId(Long doctorId);
+    List<Visit> findByDoctorIdOrderByStartsAtAsc(Long doctorId);
 
-    List<Visit> findByPatientId(Long patientId);
+    List<Visit> findByPatientIdOrderByStartsAtAsc(Long patientId);
 
     boolean existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(
             Long doctorId,
