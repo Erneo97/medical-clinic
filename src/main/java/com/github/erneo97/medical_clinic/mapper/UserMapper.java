@@ -19,8 +19,4 @@ public interface UserMapper {
     UserDto toUserDto(User user);
 
     List<UserDto> toUserDto(List<User> users);
-
-    @Mapping(target = "role", ignore = true)
-    @Mapping(target = "id", ignore = true)
-    User toUser(PatientCreateCommand command);
 }

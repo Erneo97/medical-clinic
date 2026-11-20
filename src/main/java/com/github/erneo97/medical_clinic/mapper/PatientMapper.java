@@ -23,15 +23,6 @@ public interface PatientMapper {
      @Mapping(source = "email", target = "user.email")
      Patient toPatient(PatientCreateCommand command);
 
-     @Mapping(source = "email", target = "user.email")
-     @Mapping(target = "id", ignore = true)
-     @Mapping(target = "idCardNo", ignore = true)
-     Patient toPatient(EditPersonalDataCommand command);
-
-     @Mapping(target = "role", ignore = true)
-     @Mapping(target = "id", ignore = true)
-     User toUser(PatientCreateCommand command);
-
      @Named("patientEmail")
      default String getEmailFromPatient(Patient patient) {
           return patient.getEmail();

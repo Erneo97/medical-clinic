@@ -55,16 +55,6 @@ public class Patient {
         this.firstName = firstName;
     }
 
-    public Patient(Long id, String email, String password, String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
-        this.id = id;
-        this.user = new User(id,  email, password, Role.PATIENT);
-        this.idCardNo = idCardNo;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.phoneNumber = phoneNumber;
-        this.birthday = birthday;
-    }
-
     public String getEmail() {
         return this.user.getEmail();
     }
@@ -93,3 +83,4 @@ public class Patient {
         return Objects.hash(id);
     }
 }
+

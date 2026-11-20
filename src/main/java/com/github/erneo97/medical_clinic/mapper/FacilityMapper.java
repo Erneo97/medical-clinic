@@ -18,15 +18,4 @@ public interface FacilityMapper {
 
     @Mapping(target = "id", ignore = true)
     Facility mapToEntity(CreateFacilityCommand command);
-
-    @Named("doctorNames")
-    default List<String> doctorNames(Set<Doctor> doctors) {
-        return doctors.stream()
-                 .map(this::getFullName)
-                 .toList();
-    }
-
-    private String getFullName(Doctor doctor) {
-        return doctor.getFirstName() + " " + doctor.getLastName();
-    }
 }
