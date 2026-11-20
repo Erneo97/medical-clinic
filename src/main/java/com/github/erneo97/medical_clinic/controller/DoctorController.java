@@ -51,7 +51,7 @@ public class DoctorController {
     }
 
     @PostMapping("/{id}/substitutions")
-    public List<VisitDto> substituteDoctor(@PathVariable Long id, @RequestBody SubstituteDoctorCommand command) {
+    public List<VisitDto> substituteDoctor(@PathVariable Long id, @Valid @RequestBody SubstituteDoctorCommand command) {
         return visitMapper.toVisit(visitService.substitute(id, command.substituteId()));
     }
 

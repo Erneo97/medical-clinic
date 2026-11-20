@@ -7,6 +7,7 @@ import com.github.erneo97.medical_clinic.dto.visit.VisitDto;
 import com.github.erneo97.medical_clinic.facade.VisitBookingFacade;
 import com.github.erneo97.medical_clinic.mapper.VisitMapper;
 import com.github.erneo97.medical_clinic.service.VisitService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -39,7 +40,7 @@ public class VisitController {
     }
 
     @PostMapping
-    public VisitDto create(@RequestBody VisitCreateCommand command) {
+    public VisitDto create(@Valid @RequestBody VisitCreateCommand command) {
         return visitMapper.toVisit(visitService.create(command));
     }
 

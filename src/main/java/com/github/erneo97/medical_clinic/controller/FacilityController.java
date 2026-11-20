@@ -4,6 +4,7 @@ import com.github.erneo97.medical_clinic.dto.facility.CreateFacilityCommand;
 import com.github.erneo97.medical_clinic.dto.facility.FacilityDto;
 import com.github.erneo97.medical_clinic.mapper.FacilityMapper;
 import com.github.erneo97.medical_clinic.service.FacilityService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class FacilityController {
     }
 
     @PostMapping
-    public FacilityDto createFacility(@RequestBody CreateFacilityCommand command) {
+    public FacilityDto createFacility(@Valid @RequestBody CreateFacilityCommand command) {
         return facilityMapper.mapToDto(facilityService.create(command));
     }
 }
