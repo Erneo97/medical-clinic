@@ -59,7 +59,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException exception) {
         log.warn("bad type of variable: {}", exception.getMessage());
         return ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,  "path variable " + exception.getMessage() + " has a wronged type");
+                HttpStatus.BAD_REQUEST,  String.format("Parametr '%s' has a wronged value: '%s'", exception.getName(), exception.getValue()));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
