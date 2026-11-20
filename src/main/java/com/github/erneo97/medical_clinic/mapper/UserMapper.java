@@ -1,7 +1,7 @@
 package com.github.erneo97.medical_clinic.mapper;
 
-import com.github.erneo97.medical_clinic.dto.doktor.UserCreateCommand;
-import com.github.erneo97.medical_clinic.dto.doktor.UserDto;
+import com.github.erneo97.medical_clinic.dto.user.UserCreateCommand;
+import com.github.erneo97.medical_clinic.dto.user.UserDto;
 import com.github.erneo97.medical_clinic.dto.patient.PatientCreateCommand;
 import com.github.erneo97.medical_clinic.model.User;
 import org.mapstruct.Mapper;

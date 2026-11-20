@@ -11,4 +11,8 @@ public record EditPasswordCommand(
         @Pattern(regexp = ValidFieldRulers.PASSWORD_REGEX, message = ValidFieldRulers.PASSWORD_PATTERN_MESSAGE)
         String password
 ) {
+        @Override
+        public String toString() {
+            return "EditPasswordCommand{}";
+        }
 }

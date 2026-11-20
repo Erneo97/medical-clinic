@@ -1,7 +1,7 @@
 package com.github.erneo97.medical_clinic.service;
 
-import com.github.erneo97.medical_clinic.dto.doktor.UserCreateCommand;
-import com.github.erneo97.medical_clinic.exeption.UserNotFoundException;
+import com.github.erneo97.medical_clinic.dto.user.UserCreateCommand;
+import com.github.erneo97.medical_clinic.exception.UserNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.UserMapper;
 import com.github.erneo97.medical_clinic.model.User;
 import com.github.erneo97.medical_clinic.repository.UserRepository;

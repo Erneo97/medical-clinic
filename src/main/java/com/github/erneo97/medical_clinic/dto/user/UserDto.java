@@ -1,4 +1,4 @@
-package com.github.erneo97.medical_clinic.dto.doktor;
+package com.github.erneo97.medical_clinic.dto.user;
 
 import com.github.erneo97.medical_clinic.model.Role;
 

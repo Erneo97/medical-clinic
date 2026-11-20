@@ -36,4 +36,9 @@ public record PatientCreateCommand (
         @NotNull(message = ValidFieldRulers.FILED_IS_REQUIRED_MESSAGE)
         LocalDate birthday
 ){
+
+        @Override
+        public String toString() {
+                return String.format("email %s - %s %s", email, firstName, lastName);
+        }
 }

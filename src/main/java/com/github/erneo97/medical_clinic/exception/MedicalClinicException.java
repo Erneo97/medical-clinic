@@ -1,4 +1,4 @@
-package com.github.erneo97.medical_clinic.exeption;
+package com.github.erneo97.medical_clinic.exception;
 
 
 import lombok.Getter;

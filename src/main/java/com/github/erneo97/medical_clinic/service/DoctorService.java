@@ -1,9 +1,9 @@
 package com.github.erneo97.medical_clinic.service;
 
 import com.github.erneo97.medical_clinic.dto.doctor.DoctorCreateCommand;
-import com.github.erneo97.medical_clinic.exeption.DoctorNotFoundException;
-import com.github.erneo97.medical_clinic.exeption.FacilityNotFoundException;
-import com.github.erneo97.medical_clinic.exeption.UserNotFoundException;
+import com.github.erneo97.medical_clinic.exception.DoctorNotFoundException;
+import com.github.erneo97.medical_clinic.exception.FacilityNotFoundException;
+import com.github.erneo97.medical_clinic.exception.UserNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.DoctorMapper;
 import com.github.erneo97.medical_clinic.model.Doctor;
 import com.github.erneo97.medical_clinic.model.Facility;

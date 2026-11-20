@@ -11,4 +11,8 @@ public record LoginCommand(
         @NotBlank(message = "field is required")
         String password
 ) {
+        @Override
+        public String toString() {
+            return String.format("Login %s", email);
+        }
 }

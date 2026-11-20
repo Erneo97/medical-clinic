@@ -1,7 +1,7 @@
 package com.github.erneo97.medical_clinic.service;
 
 import com.github.erneo97.medical_clinic.dto.facility.CreateFacilityCommand;
-import com.github.erneo97.medical_clinic.exeption.FacilityNotFoundException;
+import com.github.erneo97.medical_clinic.exception.FacilityNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.FacilityMapper;
 import com.github.erneo97.medical_clinic.model.Facility;
 import com.github.erneo97.medical_clinic.repository.FacilityRepository;

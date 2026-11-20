@@ -2,8 +2,8 @@ package com.github.erneo97.medical_clinic.controller;
 
 import com.github.erneo97.medical_clinic.config.SecurityConfig;
 import com.github.erneo97.medical_clinic.dto.patient.PatientCreateCommand;
-import com.github.erneo97.medical_clinic.exeption.PatientAlreadyExistsException;
-import com.github.erneo97.medical_clinic.exeption.PatientNotFoundException;
+import com.github.erneo97.medical_clinic.exception.PatientAlreadyExistsException;
+import com.github.erneo97.medical_clinic.exception.PatientNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.PatientMapper;
 import com.github.erneo97.medical_clinic.mapper.PatientMapperImpl;
 import com.github.erneo97.medical_clinic.model.Patient;

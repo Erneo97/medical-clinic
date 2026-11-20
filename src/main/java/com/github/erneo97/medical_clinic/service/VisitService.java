@@ -1,7 +1,7 @@
 package com.github.erneo97.medical_clinic.service;
 
 import com.github.erneo97.medical_clinic.dto.visit.VisitCreateCommand;
-import com.github.erneo97.medical_clinic.exeption.*;
+import com.github.erneo97.medical_clinic.exception.*;
 import com.github.erneo97.medical_clinic.facade.UserFacade;
 import com.github.erneo97.medical_clinic.mapper.VisitMapper;
 import com.github.erneo97.medical_clinic.model.Doctor;
