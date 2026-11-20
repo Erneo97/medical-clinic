@@ -71,7 +71,7 @@ class PatientServiceTest {
         // given
         String searchEmail = "jan.testowy@testowy.pl";
         Patient patient = this.getPatientWithEmail(searchEmail);
-        when(patientRepository.findByUserEmail(searchEmail))
+        when(patientRepository.findByUserEmailIgnoreCase(searchEmail))
                 .thenReturn(Optional.ofNullable(patient));
 
         // when
@@ -85,7 +85,7 @@ class PatientServiceTest {
     void findByEmail_patientNotExists_throwsPatientNotFoundException() {
         // given
         String email = "unknown@test.pl";
-        when(patientRepository.findByUserEmail(email))
+        when(patientRepository.findByUserEmailIgnoreCase(email))
                 .thenReturn(Optional.empty());
 
         // when
@@ -93,7 +93,7 @@ class PatientServiceTest {
                 .isInstanceOf(PatientNotFoundException.class);
 
         // then
-        verify(patientRepository).findByUserEmail(email);
+        verify(patientRepository).findByUserEmailIgnoreCase(email);
     }
 
     @Test
@@ -136,7 +136,7 @@ class PatientServiceTest {
         Patient mapped = getPatientWithEmail(email);
 
         when(patientRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        when(userRepository.existsByEmail(email)).thenReturn(false);
+        when(userRepository.existsByEmailIgnoreCase(email)).thenReturn(false);
         when(patientMapper.toPatient(command)).thenReturn(mapped);
 
         // when
@@ -151,7 +151,7 @@ class PatientServiceTest {
     void create_emailTaken_throwsPatientAlreadyExists() {
         // given
         PatientCreateCommand command = new PatientCreateCommand("jan.nowak@test.test", "Password1234!", "ABC123456", "Jan", "Nowak", "1234567890", LocalDate.of(1997, 9, 7));
-        when(userRepository.existsByEmail("jan.nowak@test.test")).thenReturn(true);
+        when(userRepository.existsByEmailIgnoreCase("jan.nowak@test.test")).thenReturn(true);
 
         // when
         PatientAlreadyExistsException exception =

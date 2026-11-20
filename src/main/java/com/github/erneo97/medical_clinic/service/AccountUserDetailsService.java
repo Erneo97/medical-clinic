@@ -17,7 +17,7 @@ public class AccountUserDetailsService implements UserDetailsService {
     @Override
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        User user = userRepository.findByEmail(email).orElseThrow(
+        User user = userRepository.findByEmailIgnoreCase(email).orElseThrow(
                 () -> new UsernameNotFoundException("no account for this e-mail"));
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())

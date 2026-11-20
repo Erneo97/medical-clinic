@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets;
 @Slf4j
 public class PostmanController {
 
-    @GetMapping
+    @GetMapping("/patients")
     public String postman() throws IOException {
         log.info("take postman file");
         ClassPathResource resource = new ClassPathResource("medical-clinic.postman_collection.json");

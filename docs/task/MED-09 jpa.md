@@ -102,8 +102,8 @@ Serwis sprawdza duplikat e-maila, pobierając cały wiersz i budując z niego ob
 po to tylko, żeby stwierdzić, czy ten e-mail jest już zajęty. Zamień to na metodę, która pyta wprost.
 
 Kryteria akceptacji:
-- [x] `PatientRepository` ma metodę `existsByEmail` zwracającą `boolean`.
-- [x] Serwis używa jej przy zakładaniu pacjenta, a `findByEmail` zostaje tam, gdzie
+- [x] `PatientRepository` ma metodę `existsByEmailIgnoreCase` zwracającą `boolean`.
+- [x] Serwis używa jej przy zakładaniu pacjenta, a `findByEmailIgnoreCase` zostaje tam, gdzie
   naprawdę potrzebny jest cały pacjent.
 - [x] `POST` z zajętym e-mailem nadal zwraca 409 z tym samym komunikatem.
 - [x] W logu przy tym żądaniu widać zapytanie po jednym wierszu, a nie pobranie

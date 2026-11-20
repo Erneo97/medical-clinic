@@ -32,7 +32,7 @@ Kryteria akceptacji:
 
 ### Zadanie 2 (10 min). Serwis rzuca, kontroler chudnie
 Przestaw `PatientService` tak, żeby zamiast pustego `Optional` rzucał
-`PatientNotFoundException`. Dotyczy to `findById`, `findByEmail`, `update`, `changePassword`
+`PatientNotFoundException`. Dotyczy to `findById`, `findByEmailIgnoreCase`, `update`, `changePassword`
 i `deleteById`.
 
 Potem uprość kontroler: skoro serwis rzuca, metody nie mają już czego sprawdzać. Zwracają

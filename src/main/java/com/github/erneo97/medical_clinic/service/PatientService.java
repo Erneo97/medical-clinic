@@ -3,7 +3,6 @@ package com.github.erneo97.medical_clinic.service;
 import com.github.erneo97.medical_clinic.dto.patient.EditPasswordCommand;
 import com.github.erneo97.medical_clinic.dto.patient.EditPersonalDataCommand;
 import com.github.erneo97.medical_clinic.dto.patient.PatientCreateCommand;
-import com.github.erneo97.medical_clinic.exeption.DoctorNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.PatientMapper;
 import com.github.erneo97.medical_clinic.model.Patient;
 import com.github.erneo97.medical_clinic.model.Role;
@@ -43,7 +42,7 @@ public class PatientService {
 
     @Transactional(readOnly = true)
     public Patient findByEmail(String email) {
-        return patientRepository.findByUserEmail(email)
+        return patientRepository.findByUserEmailIgnoreCase(email)
                 .orElseThrow(() -> new PatientNotFoundException(email));
     }
 
@@ -52,7 +51,7 @@ public class PatientService {
         // Walidacja biznesowa: sprawdzamy, czy email nie jest już zajęty.
         // Wymaga dostępu do innych pacjentów, dlatego znajduje się w serwisie.
         // Walidację formalną danych wejściowych wykonuje już @Valid.
-        if (userRepository.existsByEmail(command.email())) {
+        if (userRepository.existsByEmailIgnoreCase(command.email())) {
 
             throw new PatientAlreadyExistsException(
                     "Patient with email already exists",

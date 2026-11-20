@@ -54,7 +54,7 @@ nie jest testem jednostkowym.
 - Celowo zepsuj oczekiwane imię, zobacz `expected: <...> but was: <...>`, przywróć.
 
 **L~~30 Z2. Pozostałe metody czytające~~**
-- `findAll` (dwóch pacjentów: liczba i jedno imię), `findByEmail` (id), `searchByName` (fragment
+- `findAll` (dwóch pacjentów: liczba i jedno imię), `findByEmailIgnoreCase` (id), `searchByName` (fragment
   nazwiska, jedno trafienie).
 - Pusty szkielet usuń albo wypełnij.
 
@@ -66,7 +66,7 @@ Czas bez filtra:  12.427 s
 **~~L30 D1. Rejestracja:~~** `create_newEmail_savesPatientWithAccount`
 - Atrapy: e-mail wolny, maper zwraca pacjenta, `save` zwraca tego samego pacjenta.
 - Asercje na tym, co dołożył serwis: e-mail, hasło i rola `PATIENT` konta.
-- Umiesz wyjaśnić, czemu test ze stubem `existsByEmail` pada po usunięciu sprawdzenia e-maila
+- Umiesz wyjaśnić, czemu test ze stubem `existsByEmailIgnoreCase` pada po usunięciu sprawdzenia e-maila
   z serwisu, a test bez tego stubu zostaje zielony.
 
 **L~~30 D2. Zmiana hasła:~~** `changePassword_patientExists_setsNewPassword`
@@ -102,7 +102,7 @@ Brak skutku = `verify(..., never())`.
 - Sprawdź: `./mvnw test -Dtest='PatientServiceTest,VisitServiceTest'` → `Tests run: 12`, zero porażek.
 
 **~~L31 D1. Komplet PatientService~~** (każda metoda publiczna: test pozytywny + test każdej odmowy)
-- Brakujące: `findByEmail` bez pacjenta, 
+- Brakujące: `findByEmailIgnoreCase` bez pacjenta, 
 - `update` (istnieje / nie istnieje), `changePassword`
   bez pacjenta.
 - `update` z pacjentem: `verify` na `update` mapera z tym samym pacjentem i Commandem.

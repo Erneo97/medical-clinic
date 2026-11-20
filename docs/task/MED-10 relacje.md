@@ -12,7 +12,7 @@ własnej encji i połącz ją z pacjentem relacją jeden do jednego.
 1. W pakiecie `model` utwórz enum `Role` z wartościami `PATIENT` i `DOCTOR`.
 2. Utwórz encję `User` (tabela `users`): `id`, `email` (wymagany i unikalny), `password`
    (wymagane), `role` (wymagana, zapisywana nazwą).
-3. Utwórz `UserRepository` z metodą `existsByEmail`.
+3. Utwórz `UserRepository` z metodą `existsByEmailIgnoreCase`.
 4. W `Patient` usuń pola `email` i `password`, a w ich miejsce dodaj pole `user` typu `User`
    z relacją jeden do jednego i kolumną klucza obcego `user_id`, wymaganą i unikalną.
 5. Przepisz `data.sql`: najpierw trzy konta z rolą `PATIENT`, potem trzech pacjentów, którzy
@@ -31,8 +31,8 @@ E-mail mieszka teraz w koncie, więc repozytorium, maper, serwis i klasa aktuali
 to uwzględnić. Rejestracja pacjenta (`POST /patients`) ma dalej przyjmować e-mail i hasło
 i zakładać oba wiersze jednym żądaniem.
 
-1. W `PatientRepository` zamień `findByEmail` na wyszukiwanie przez relację, a
-   `existsByEmail` usuń (jest już w `UserRepository`).
+1. W `PatientRepository` zamień `findByEmailIgnoreCase` na wyszukiwanie przez relację, a
+   `existsByEmailIgnoreCase` usuń (jest już w `UserRepository`).
 2. Z `PatientUpdateCommand` usuń e-mail: login zmienia się w koncie, nie w danych pacjenta.
 3. W `PatientMapper` weź e-mail do `PatientDto` z konta, a przy mapowaniu z Commanda na encję
    (i przy aktualizacji) pomiń pole `user`. W metodzie `update` usuń ignorowanie `password`,

@@ -3,7 +3,6 @@ package com.github.erneo97.medical_clinic.controller;
 import com.github.erneo97.medical_clinic.model.Role;
 import com.github.erneo97.medical_clinic.model.User;
 import com.github.erneo97.medical_clinic.repository.UserRepository;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,7 +14,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -42,7 +40,7 @@ public class AuthApiIntegrationTest {
     void adminGetsTokenValidForOneHour() throws Exception {
         // given
         seedAdmin();
-        assertThat(userRepository.findByEmail(ADMIN_EMAIL)).isPresent();
+        assertThat(userRepository.findByEmailIgnoreCase(ADMIN_EMAIL)).isPresent();
         String body = String.format("{\"email\":\"%s\",\"password\":\"%s\"}", ADMIN_EMAIL, ADMIN_PASSWORD);
 
         // when
@@ -98,7 +96,7 @@ public class AuthApiIntegrationTest {
     }
 
     private void seedAdmin() {
-        if (!userRepository.existsByEmail(ADMIN_EMAIL)) {
+        if (!userRepository.existsByEmailIgnoreCase(ADMIN_EMAIL)) {
             userRepository.saveAndFlush(User.builder()
                     .email(ADMIN_EMAIL)
                     .password(passwordEncoder.encode(ADMIN_PASSWORD))

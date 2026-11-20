@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface PatientRepository extends JpaRepository<Patient, Long> {
-    Optional<Patient> findByUserEmail(String email);
+    Optional<Patient> findByUserEmailIgnoreCase(String email);
 
     void deleteById(Long id);
 
