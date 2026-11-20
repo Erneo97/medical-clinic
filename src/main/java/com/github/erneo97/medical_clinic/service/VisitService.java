@@ -58,7 +58,7 @@ public class VisitService {
         Visit visit = visitMapper.toVisit(command);
         visit.setDoctor(doctor);
         Visit savedVisit = visitRepository.save(visit);
-        log.info("stworzono nowa wizyte {} dla doktora {}; start: {} koniec: {}", savedVisit.getId(), savedVisit.getDoctor(), savedVisit.getStartsAt(), savedVisit.getEndsAt());
+        log.info("stworzono nowa wizyte {} dla doktora {}; start: {} koniec: {}", savedVisit.getId(), savedVisit.getDoctor().getId(), savedVisit.getStartsAt(), savedVisit.getEndsAt());
         return savedVisit;
     }
 

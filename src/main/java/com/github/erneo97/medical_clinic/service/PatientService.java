@@ -53,7 +53,7 @@ public class PatientService {
         if (userRepository.existsByEmail(command.email())) {
 
             throw new PatientAlreadyExistsException(
-                    "Patient with email " + command.email() + " already exists",
+                    "Patient with email already exists",
                     HttpStatus.CONFLICT
             );
         }

@@ -44,7 +44,7 @@ public class VisitController {
         return visitMapper.toVisit(visitService.create(command));
     }
 
-    @PatchMapping("/{id}/book/{patientId}")
+    @PatchMapping("/{id}/reservation/{patientId}")
     public BookingSummaryDto book(@PathVariable Long id, @PathVariable Long patientId) {
         return visitBookingFacade.book(id, patientId);
     }

@@ -69,9 +69,12 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<Map<String, String>> handleAuthentication(AuthenticationException ex) {
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("error", "wrong e-mail or password"));
+    public ProblemDetail handleAuthentication(AuthenticationException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED, "wrong e-mail or password"
+        );
+        problem.setTitle("Unauthorized");
+        return problem;
     }
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
