@@ -44,12 +44,8 @@ public class VisitService {
 
     @Transactional
     public Visit create(VisitCreateCommand command) {
-        if (!userFacade.doctorExistsById(command.doctorId())) {
-            throw new DoctorNotFoundException("Doctor Not Found with ID: " + command.doctorId());
-        }
         validateSlot(command.startsAt(), command.endsAt());
         checkOverlap(command.doctorId(), command.startsAt(), command.endsAt());
-
         Doctor doctor = userFacade.findDoctorById(command.doctorId());
         Visit visit = visitMapper.toVisit(command);
         visit.setDoctor(doctor);
