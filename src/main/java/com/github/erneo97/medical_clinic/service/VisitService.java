@@ -21,7 +21,6 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -38,7 +37,6 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public Page<Visit> findAll(Pageable pageable) {
-        validateSort(pageable.getSort());
         return visitRepository.findAll(pageable);
     }
 
@@ -103,16 +101,6 @@ public class VisitService {
         return visits;
     }
 
-    private void validateSort(Sort sort) {
-        sort.stream().iterator().forEachRemaining(order -> {
-            if (!SORTABLE.contains(order.getProperty())) {
-                throw new InvalidSortPropertyException(
-                        order.getProperty(),
-                        SORTABLE
-                );
-            }
-        });
-    }
 
     private void substituteVisitsToDoctor(List<Visit> visits, Doctor doctor) {
         for (Visit visit : visits) {
