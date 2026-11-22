@@ -3,6 +3,7 @@ package com.github.erneo97.medical_clinic.service;
 import com.github.erneo97.medical_clinic.dto.user.UserCreateCommand;
 import com.github.erneo97.medical_clinic.exception.UserNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.UserMapper;
+import com.github.erneo97.medical_clinic.model.Role;
 import com.github.erneo97.medical_clinic.model.User;
 import com.github.erneo97.medical_clinic.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

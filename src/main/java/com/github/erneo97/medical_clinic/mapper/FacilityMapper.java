@@ -17,5 +17,6 @@ public interface FacilityMapper {
     List<FacilityDto> mapToDto(List<Facility> facility);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "doctors", ignore = true)
     Facility mapToEntity(CreateFacilityCommand command);
 }

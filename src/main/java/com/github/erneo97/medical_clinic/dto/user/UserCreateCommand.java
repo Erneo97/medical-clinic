@@ -13,13 +13,11 @@ public record UserCreateCommand (
 
     @NotBlank(message = "password is required")
     @Size(min = 8, message = "password must be at least 8 characters long")
-    String password,
-    @NotNull(message = "role is required")
-    Role role
+    String password
 
     ) {
     @Override
     public String toString() {
-        return String.format("%s %s", email, role);
+        return String.format("%s", email);
     }
 }
