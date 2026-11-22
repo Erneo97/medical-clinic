@@ -151,7 +151,7 @@ class PatientControllerTest {
     void create_emailAlreadyExists_returns409() throws Exception {
         PatientCreateCommand command = getPatientCreateCommand();
         PatientAlreadyExistsException exception =
-                new PatientAlreadyExistsException("Patient with email already exists", HttpStatus.CONFLICT);
+                new PatientAlreadyExistsException("Patient with email already exists");
 
         when(patientService.create(any())).thenThrow(exception);
 

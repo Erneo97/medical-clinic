@@ -53,10 +53,7 @@ public class PatientService {
         // Walidację formalną danych wejściowych wykonuje już @Valid.
         if (userService.existsByEmailIgnoreCase(command.email())) {
 
-            throw new PatientAlreadyExistsException(
-                    "Patient with email already exists",
-                    HttpStatus.CONFLICT
-            );
+            throw new PatientAlreadyExistsException("Patient with email already exists");
         }
         User newUser = User.builder()
                 .email(command.email())
