@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
-      id: 21
-      author: erne97
+      id: 20
+      author: erneo97
       changes:
         - createIndex:
             tableName: visits
@@ -15,3 +15,15 @@ databaseChangeLog:
         - dropIndex:
             tableName: visits
             indexName: idx_visits_doctor_starts_at
+  - changeSet:
+      id: 21
+      author: erneo97
+      changes:
+        - addUniqueConstraint:
+            tableName: visits
+            columnNames: doctor_id, starts_at
+            constraintName: uq_visits_doctor_starts_at
+      rollback:
+        - dropUniquerConstraint:
+            tableName: visits
+            constraintsName: uq_visits_doctor_starts_at
