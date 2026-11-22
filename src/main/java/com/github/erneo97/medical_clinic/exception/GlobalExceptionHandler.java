@@ -73,16 +73,6 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST, String.format("Parametr '%s' has a wronged value: '%s'", exception.getName(), exception.getValue()));
     }
 
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
-        log.warn("Integrate DB is in danger: {}", ex.getMostSpecificCause().getMessage());
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.CONFLICT,
-                "Operation break integrate of database");
-        problem.setTitle("Conflict");
-        return problem;
-    }
-
     @ExceptionHandler(AuthenticationException.class)
     public ProblemDetail handleAuthentication(AuthenticationException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -121,19 +111,19 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(InvalidSortPropertyException.class)
+    public ProblemDetail handleInvalidSortProperty(InvalidSortPropertyException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        detail.setTitle("Invalid sort property");
+        return detail;
+    }
+
     // Siatka bezpieczeństwa
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnknown(Exception exception) {
         log.error("unhandled exception", exception);
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.INTERNAL_SERVER_ERROR, "Unknown error");
-    }
-
-    @ExceptionHandler(InvalidSortPropertyException.class)
-    public ProblemDetail handleInvalidSortProperty(InvalidSortPropertyException ex) {
-        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
-        detail.setTitle("Invalid sort property");
-        return detail;
     }
 
     private List<Map<String, String>> getListOfFieldErrorsFromException(MethodArgumentNotValidException exception) {
