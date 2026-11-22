@@ -31,6 +31,24 @@ public class Facility {
 
     private int number;
 
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "doctor_facility",
+            joinColumns = @JoinColumn(name = "facility_id"),
+            inverseJoinColumns = @JoinColumn(name = "doctor_id")
+    )
+    @Builder.Default
+    private Set<Doctor> doctors = new HashSet<>();
+
+    public void addDoctor(Doctor doctor) {
+        doctors.add(doctor);
+        doctor.getFacilities().add(this);
+    }
+
+    public void removeDoctor(Doctor doctor) {
+        doctors.remove(doctor);
+        doctor.getFacilities().remove(this);
+    }
 
     @Override
     public boolean equals(Object o) {

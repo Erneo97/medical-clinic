@@ -36,20 +36,16 @@ public class Doctor {
     @Column(nullable = false)
     private Specialization specialization;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "doctor_facility",
-            joinColumns = @JoinColumn(name = "doctor_id"),
-            inverseJoinColumns = @JoinColumn(name = "facility_id"))
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "doctors")
     @Builder.Default
     private Set<Facility> facilities = new HashSet<>();
 
     public void addFacility(Facility facility) {
-        facilities.add(facility);
+        facility.addDoctor(this);
     }
 
     public void removeFacility(Facility facility) {
-        facilities.remove(facility);
+        facility.removeDoctor(this);
     }
 
 
