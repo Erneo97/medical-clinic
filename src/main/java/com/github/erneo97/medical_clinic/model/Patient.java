@@ -1,21 +1,14 @@
 package com.github.erneo97.medical_clinic.model;
 
-import com.github.erneo97.medical_clinic.dto.patient.EditPersonalDataCommand;
 import jakarta.persistence.*;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import com.github.erneo97.medical_clinic.dto.patient.EditPersonalDataCommand;
+import lombok.*;
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
-@AllArgsConstructor
 @Getter
 @Setter
 @Entity
@@ -57,14 +50,6 @@ public class Patient {
 
     public String getEmail() {
         return this.user.getEmail();
-    }
-
-    public void updatePatient(EditPersonalDataCommand  command) {
-        this.firstName = command.firstName();
-        this.lastName = command.lastName();
-        this.phoneNumber = command.phoneNumber();
-        this.birthday = command.birthday();
-        this.user.setEmail(command.email());
     }
 
     @Override

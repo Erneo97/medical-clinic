@@ -5,10 +5,7 @@ import com.github.erneo97.medical_clinic.dto.patient.PatientCreateCommand;
 import com.github.erneo97.medical_clinic.dto.patient.PatientDto;
 import com.github.erneo97.medical_clinic.model.Patient;
 import com.github.erneo97.medical_clinic.model.User;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Named;
-import org.mapstruct.ReportingPolicy;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -22,6 +19,10 @@ public interface PatientMapper {
      @Mapping(target = "id", ignore = true)
      @Mapping(source = "email", target = "user.email")
      Patient toPatient(PatientCreateCommand command);
+
+     @Mapping(target = "id", ignore = true)
+     @Mapping(target = "user.email", source = "email")
+     void updatePatient(EditPersonalDataCommand  command,  @MappingTarget Patient patient);
 
      @Named("patientEmail")
      default String getEmailFromPatient(Patient patient) {

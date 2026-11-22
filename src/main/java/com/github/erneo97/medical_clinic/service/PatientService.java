@@ -67,7 +67,7 @@ public class PatientService {
         Patient patient = patientMapper.toPatient(command);
         patient.setUser(newUser);
         Patient savedPatient = patientRepository.save(patient);
-        log.info("stworzono {} pacjenta", patient.getId());
+        log.info("create {} patient", patient.getId());
         return  savedPatient;
     }
 
@@ -75,8 +75,8 @@ public class PatientService {
     public Patient update(Long id, EditPersonalDataCommand command) {
         Patient patient = patientRepository.findById(id)
                         .orElseThrow(() -> new PatientNotFoundException(id));
-        patient.updatePatient(command);
-        log.info("pacjent {} zmienil dane", patient.getId());
+        patientMapper.updatePatient(command, patient);
+        log.info("patient {} data update", patient.getId());
         return patient;
     }
 
@@ -84,7 +84,7 @@ public class PatientService {
     public void chanePassword(Long id, EditPasswordCommand command) {
         patientRepository.findById(id).orElseThrow( () -> new PatientNotFoundException(id) );
         patientRepository.updatePassword(id, passwordEncoder.encode(command.password()));
-        log.info("pacjent {} zmienil haslo", id);
+        log.info("patient {} change password", id);
     }
 
     @Transactional(readOnly = true)
@@ -98,7 +98,7 @@ public class PatientService {
     public void removeById(Long id) {
         findUserByIdOrThrowException(id);
         patientRepository.deleteById(id);
-        log.info("pacjent {} zostal usuniety", id);
+        log.info("patient {} was delete", id);
     }
 
     @Transactional(readOnly = true)
