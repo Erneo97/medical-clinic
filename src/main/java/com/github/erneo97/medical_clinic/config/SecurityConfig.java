@@ -33,13 +33,13 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/facilities/**").authenticated()
                         .requestMatchers("/doctors/*/facilities/*").hasRole(Role.DOCTOR.getValue())
                         .requestMatchers(HttpMethod.POST, "/visits").hasRole(Role.ADMIN.getValue())
-                        .requestMatchers("/doctors/**").hasRole(Role.DOCTOR.getValue())
+                        .requestMatchers("/doctors/**").hasRole(Role.ADMIN.getValue())
 
                         .requestMatchers(HttpMethod.POST, "/patients").anonymous()
                         .requestMatchers(HttpMethod.GET, "/patients").hasRole(Role.ADMIN.getValue())
                         .requestMatchers( "/users/**").hasRole(Role.ADMIN.getValue())
 
-                        .requestMatchers("/patients/**","/doctors/**", "/visits/**").hasRole(Role.PATIENT.getValue())
+                        .requestMatchers("/patients/**", "/visits/**").hasRole(Role.PATIENT.getValue())
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasRole(Role.ADMIN.getValue())
                         .requestMatchers("/postman/**").hasRole(Role.ADMIN.getValue())
                         .requestMatchers(HttpMethod.POST, "/auth/token").permitAll()
