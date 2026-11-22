@@ -42,11 +42,11 @@ public class Patient {
     @Column(nullable = false)
     private LocalDate birthday;
 
-    public Patient() {}
-
     public Patient(String firstName) {
         this.firstName = firstName;
     }
+
+    protected Patient() {}
 
     public String getEmail() {
         return this.user.getEmail();

@@ -1,6 +1,7 @@
 package com.github.erneo97.medical_clinic.repository;
 
 import com.github.erneo97.medical_clinic.model.Patient;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -11,6 +12,10 @@ import java.util.Optional;
 
 public interface PatientRepository extends JpaRepository<Patient, Long> {
     Optional<Patient> findByUserEmailIgnoreCase(String email);
+
+    @EntityGraph(attributePaths = {"user"})
+    @Query("SELECT p from Patient p ")
+    List<Patient> findAllWithUser();
 
     void deleteById(Long id);
 

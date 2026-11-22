@@ -31,7 +31,7 @@ public class PatientService {
 
     @Transactional(readOnly = true)
     public List<Patient> findAll() {
-        return patientRepository.findAll();
+        return patientRepository.findAllWithUser();
     }
 
     @Transactional(readOnly = true)
