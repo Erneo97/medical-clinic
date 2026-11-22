@@ -21,6 +21,7 @@ public interface PatientMapper {
      Patient toPatient(PatientCreateCommand command);
 
      @Mapping(target = "id", ignore = true)
+     @Mapping(target = "idCardNo", ignore = true)
      @Mapping(target = "user.email", source = "email")
      void updatePatient(EditPersonalDataCommand  command,  @MappingTarget Patient patient);
 

@@ -14,6 +14,8 @@ import java.time.LocalDate;
 @Entity
 @Builder
 @Table(name = "patients")
+@AllArgsConstructor
+@NoArgsConstructor
 public class Patient {
     private final static int MAX_LENGHT_NUMBER_DATA = 20;
     private final static int MAX_LENGHT_NAME_DATA = 100;
@@ -45,8 +47,6 @@ public class Patient {
     public Patient(String firstName) {
         this.firstName = firstName;
     }
-
-    protected Patient() {}
 
     public String getEmail() {
         return this.user.getEmail();

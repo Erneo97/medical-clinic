@@ -42,7 +42,7 @@ public class VisitBookingFacade {
                 .freeSlotsThatDay(visitService.countFreeSlots(doctor.getId(), dateVisit))
                 .build();
 
-        log.debug("zlozenie podsumowania wizyta {} u doktora {}, {} liczba wolnych miejsc dnia {}", visit.getId(), doctor.getId(), summaryDto.freeSlotsThatDay(), visit.getStartsAt().toLocalDate());
+        log.debug("Booking summary {} doctor {}, {} count of available slots {}", visit.getId(), doctor.getId(), summaryDto.freeSlotsThatDay(), visit.getStartsAt().toLocalDate());
         return summaryDto;
     }
 }

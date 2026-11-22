@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
@@ -17,6 +18,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import org.springframework.security.core.AuthenticationException;
+
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -26,7 +28,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MedicalClinicException.class)
     public ProblemDetail handleMedicalClinic(MedicalClinicException exception) {
-        log.warn("błąd domeny {}",exception.getMessage());
+        log.warn("domain error {}", exception.getMessage());
         return ProblemDetail.forStatusAndDetail(exception.getStatus(), exception.getMessage());
     }
 
@@ -35,7 +37,7 @@ public class GlobalExceptionHandler {
         List<Map<String, String>> errors = getListOfFieldErrorsFromException(exception);
         log.warn("rejected request {} break rules", errors.size());
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,  "request body failed validation");
+                HttpStatus.BAD_REQUEST, "request body failed validation");
         problemDetail.setProperty("errors", errors);
         return problemDetail;
     }
@@ -43,9 +45,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadable(HttpMessageNotReadableException exception) {
-        log.warn("nieczytelne body zadania {}", exception.getMostSpecificCause().getMessage());
+        log.warn("unread request body {}", exception.getMostSpecificCause().getMessage());
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST, "request body is not valid JSON");
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLock(ObjectOptimisticLockingFailureException exception) {
+        log.warn("concurrent modification of {}: {}", exception.getPersistentClassName(), exception.getIdentifier());
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT, "This time slot has just been booked by someone else. Pleas select a different time slot."
+        );
+        problemDetail.setTitle("Visit been booked by someone else");
+        return problemDetail;
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -58,7 +70,7 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException exception) {
         log.warn("bad type of variable: {}", exception.getMessage());
         return ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,  String.format("Parametr '%s' has a wronged value: '%s'", exception.getName(), exception.getValue()));
+                HttpStatus.BAD_REQUEST, String.format("Parametr '%s' has a wronged value: '%s'", exception.getName(), exception.getValue()));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
