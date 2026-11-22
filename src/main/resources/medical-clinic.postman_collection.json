@@ -1421,22 +1421,6 @@
               "variable": []
             }
           }
-        },
-        {
-          "name": "Hello",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "description": "",
-            "url": {
-              "raw": "",
-              "protocol": "",
-              "host": [],
-              "path": [],
-              "query": [],
-              "variable": []
-            }
-          }
         }
       ]
     },
@@ -1446,16 +1430,11 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "basic",
-          "basic": [
+          "type": "bearer",
+          "bearer": [
             {
-              "key": "password",
-              "value": "{{adminHaslo}}",
-              "type": "string"
-            },
-            {
-              "key": "username",
-              "value": "{{adminEmail}}",
+              "key": "token",
+              "value": "{{adminToken}}",
               "type": "string"
             }
           ]
@@ -1484,42 +1463,17 @@
       "type": "default"
     },
     {
-      "key": "adminEmail",
-      "value": "",
-      "type": "default"
-    },
-    {
-      "key": "adminHaslo",
-      "value": "",
-      "type": "default"
-    },
-    {
       "key": "adminToken",
       "value": "",
       "type": "default"
     },
     {
+      "key": "admin",
+      "value": "",
+      "type": "default"
+    },
+    {
       "key": "doctorToken",
-      "value": "",
-      "type": "default"
-    },
-    {
-      "key": "doktorEmail",
-      "value": "",
-      "type": "default"
-    },
-    {
-      "key": "doktorHaslo",
-      "value": "",
-      "type": "default"
-    },
-    {
-      "key": "email",
-      "value": "",
-      "type": "default"
-    },
-    {
-      "key": "haslo",
       "value": "",
       "type": "default"
     },
@@ -1534,7 +1488,32 @@
       "type": "default"
     },
     {
-      "key": "admin",
+      "key": "adminEmail",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "adminHaslo",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "haslo",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "doktorEmail",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "doktorHaslo",
       "value": "",
       "type": "default"
     }
