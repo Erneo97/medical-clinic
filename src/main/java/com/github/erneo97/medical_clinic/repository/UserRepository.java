@@ -9,5 +9,7 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmailIgnoreCase(String email);
 
+    boolean existsById(Long id);
+
     Optional<User> findByEmailIgnoreCase(String email);
 }

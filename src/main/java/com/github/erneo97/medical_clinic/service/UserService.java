@@ -39,11 +39,18 @@ public class UserService {
 
     @Transactional
     public void removeUser(Long id) {
-        findNotPatientOrThrow(id);
+        existByIdIfNotThrowException(id);
         userRepository.deleteById(id);
     }
 
-    private void findNotPatientOrThrow(Long id) {
-        this.findById(id);
+    @Transactional(readOnly = true)
+    public boolean existsByEmailIgnoreCase(String email) {
+        return userRepository.existsByEmailIgnoreCase(email);
+    }
+
+    private void existByIdIfNotThrowException(Long id) {
+        if( !userRepository.existsById(id) ) {
+            throw new UserNotFoundException(id);
+        }
     }
 }

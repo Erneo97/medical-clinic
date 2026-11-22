@@ -1,6 +1,7 @@
 package com.github.erneo97.medical_clinic.repository;
 
 import com.github.erneo97.medical_clinic.model.Patient;
+import com.github.erneo97.medical_clinic.model.Role;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -34,4 +35,6 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
             or lower(p.firstName) like lower(concat('%', :fragment, '%'))
     """)
     List<Patient> searchByName(@Param("fragment") String fragment);
+
+    boolean existsByIdAndUser_Role(Long id, Role role);
 }

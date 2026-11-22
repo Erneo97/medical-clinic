@@ -25,7 +25,7 @@ import java.util.List;
 @Slf4j
 public class PatientService {
     private final PatientRepository patientRepository;
-    private final UserRepository userRepository;
+    private final UserService userService;
     private final PatientMapper patientMapper;
     private final PasswordEncoder passwordEncoder;
 
@@ -51,7 +51,7 @@ public class PatientService {
         // Walidacja biznesowa: sprawdzamy, czy email nie jest już zajęty.
         // Wymaga dostępu do innych pacjentów, dlatego znajduje się w serwisie.
         // Walidację formalną danych wejściowych wykonuje już @Valid.
-        if (userRepository.existsByEmailIgnoreCase(command.email())) {
+        if (userService.existsByEmailIgnoreCase(command.email())) {
 
             throw new PatientAlreadyExistsException(
                     "Patient with email already exists",
@@ -96,7 +96,9 @@ public class PatientService {
 
     @Transactional
     public void removeById(Long id) {
-        findUserByIdOrThrowException(id);
+        existsPatientByIdIfNotThrowException(id);
+        Patient patient = findById(id);
+        userService.removeUser(patient.getId());
         patientRepository.deleteById(id);
         log.info("patient {} was delete", id);
     }
@@ -106,7 +108,9 @@ public class PatientService {
         return patientRepository.searchByName(fragment);
     }
 
-    private void findUserByIdOrThrowException(Long id) {
-        this.findById(id);
+    private void existsPatientByIdIfNotThrowException(Long id) {
+        if( !patientRepository.existsByIdAndUser_Role(id, Role.PATIENT)) {
+            throw new PatientNotFoundException(id);
+        }
     }
 }
