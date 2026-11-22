@@ -24,6 +24,6 @@ databaseChangeLog:
             columnNames: doctor_id, starts_at
             constraintName: uq_visits_doctor_starts_at
       rollback:
-        - dropUniquerConstraint:
+        - dropUniqueConstraint:
             tableName: visits
             constraintsName: uq_visits_doctor_starts_at

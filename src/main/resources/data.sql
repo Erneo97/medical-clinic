@@ -12,6 +12,10 @@ VALUES ('mateusz.nowak@admin.com', '$2a$10$kSU/3mk2auJYm5Q.BQU7bOYAfiz.RuqTUh6oj
     ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO users (email, password, role)
+VALUES ('admin', '$2a$10$mKJG8sHTmXZB8rVcAesoTOR9OEXi41REvop9J3FlaBStgoRMWiY82', 'ADMIN')
+    ON CONFLICT (email) DO NOTHING;
+
+INSERT INTO users (email, password, role)
 VALUES ('ewa.wisniewska@example.com', '$2a$10$kSU/3mk2auJYm5Q.BQU7bOYAfiz.RuqTUh6ojMCQr50Sf0W5vVtv.', 'PATIENT')
     ON CONFLICT (email) DO NOTHING;
 

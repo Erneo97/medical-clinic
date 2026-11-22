@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 
 public record LoginCommand(
         @NotBlank(message = "field is required")
-        @Email
         String email,
 
         @NotBlank(message = "field is required")
