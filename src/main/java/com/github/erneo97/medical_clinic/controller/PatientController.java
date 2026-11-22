@@ -45,7 +45,7 @@ public class PatientController {
         return patientMapper.toDto(patientService.findById(id));
     }
 
-    @GetMapping(params = "email")
+    @GetMapping(value = "/email", params = "email")
     @Operation(summary = "find patient by email")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "patient found"),
@@ -55,7 +55,7 @@ public class PatientController {
         return patientMapper.toDto(patientService.findByEmail(email));
     }
 
-    @GetMapping(params = "fragment")
+    @GetMapping(value = "/search", params = "fragment")
     @Operation(summary = "Find all user with first name or last name have searched fragment")
     public List<PatientDto> findByFirstNameOrLastName(@RequestParam String fragment) {
         return patientMapper.toDto(patientService.searchByName(fragment));
@@ -97,6 +97,7 @@ public class PatientController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "delete the patient")
+    @ApiResponse(responseCode = "204", description = "delete patient successfully")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "patient deleted"),

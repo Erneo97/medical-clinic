@@ -37,6 +37,8 @@ public class SecurityConfig {
 
                         .requestMatchers(HttpMethod.POST, "/patients").anonymous()
                         .requestMatchers(HttpMethod.GET, "/patients").hasRole(Role.ADMIN.getValue())
+                        .requestMatchers(HttpMethod.GET, "/patients/email").hasRole(Role.ADMIN.getValue())
+                        .requestMatchers(HttpMethod.GET, "/patients/search").hasRole(Role.ADMIN.getValue())
                         .requestMatchers( "/users/**").hasRole(Role.ADMIN.getValue())
 
                         .requestMatchers("/patients/**", "/visits/**").hasRole(Role.PATIENT.getValue())
