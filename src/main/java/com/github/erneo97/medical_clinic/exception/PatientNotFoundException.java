@@ -10,6 +10,6 @@ public class PatientNotFoundException extends MedicalClinicException {
     }
 
     public PatientNotFoundException(String email) {
-        super(HttpStatus.NOT_FOUND, email);
+        super(HttpStatus.NOT_FOUND, String.format("Patient with email '%s' not exists", email));
     }
 }
