@@ -2,7 +2,6 @@ package com.github.erneo97.medical_clinic.service;
 
 import com.github.erneo97.medical_clinic.dto.visit.VisitCreateCommand;
 import com.github.erneo97.medical_clinic.exception.*;
-import com.github.erneo97.medical_clinic.facade.UserFacade;
 import com.github.erneo97.medical_clinic.mapper.VisitMapper;
 import com.github.erneo97.medical_clinic.model.Doctor;
 import com.github.erneo97.medical_clinic.model.Patient;
@@ -31,7 +30,8 @@ public class VisitService {
     private static final List<String> SORTABLE = List.of("startsAt", "endsAt");
     private final VisitRepository visitRepository;
     private final VisitMapper visitMapper;
-    private final UserFacade userFacade;
+    private final DoctorService doctorService;
+    private final PatientService patientService;
 
     private final Clock clock;
 
@@ -45,7 +45,7 @@ public class VisitService {
     public Visit create(VisitCreateCommand command) {
         validateSlot(command.startsAt(), command.endsAt());
         checkOverlap(command.doctorId(), command.startsAt(), command.endsAt());
-        Doctor doctor = userFacade.findDoctorById(command.doctorId());
+        Doctor doctor = doctorService.getDoctorById(command.doctorId());
         Visit visit = visitMapper.toVisit(command);
         visit.setDoctor(doctor);
         Visit savedVisit = visitRepository.save(visit);
@@ -55,13 +55,13 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public List<Visit> findAllByDoctorId(Long doctorId) {
-        userFacade.checkDoctorExistOrThrowException(doctorId);
+        doctorService.checkDoctorExistOrThrowException(doctorId);
         return visitRepository.findByDoctorIdOrderByStartsAtAsc(doctorId);
     }
 
     @Transactional(readOnly = true)
     public List<Visit> findFuterAllByDoctorId(Long doctorId) {
-        userFacade.checkDoctorExistOrThrowException(doctorId);
+        doctorService.checkDoctorExistOrThrowException(doctorId);
         return visitRepository.findByDoctorIdAndStartsAtAfterOrderByStartsAtAsc(doctorId, LocalDateTime.now(clock));
     }
 
@@ -74,7 +74,7 @@ public class VisitService {
         if (visit.isInPastAccordingClock(clock)) {
             throw new VisitInPastException("The visit has already taken place");
         }
-        Patient patient = userFacade.findPatientById(patientId);
+        Patient patient = patientService.findById(id);
         visit.setPatient(patient);
         log.info("visit is booked {} by {}", visit.getId(), visit.getPatient().getId());
         return visit;
@@ -96,13 +96,13 @@ public class VisitService {
 
     @Transactional(readOnly = true)
     public List<Visit> getPatientVisit(Long patientId) {
-        userFacade.checkPatientExistOrThrowException(patientId);
+        patientService.checkPatientExistOrThrowException(patientId);
         return visitRepository.findByPatientIdOrderByStartsAtAsc(patientId);}
 
     @Transactional
     public List<Visit> substitute(Long doctorId, Long substituteId) {
-        userFacade.checkDoctorExistOrThrowException(doctorId);
-        Doctor doctorSubstitute = userFacade.findDoctorById(substituteId);
+        doctorService.checkDoctorExistOrThrowException(doctorId);
+        Doctor doctorSubstitute = doctorService.getDoctorById(substituteId);
         List<Visit> visits = findFuterAllByDoctorId(doctorId);
         substituteVisitsToDoctor(visits, doctorSubstitute);
         return visits;

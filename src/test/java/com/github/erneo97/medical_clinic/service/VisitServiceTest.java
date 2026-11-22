@@ -2,7 +2,6 @@ package com.github.erneo97.medical_clinic.service;
 
 import com.github.erneo97.medical_clinic.dto.visit.VisitCreateCommand;
 import com.github.erneo97.medical_clinic.exception.*;
-import com.github.erneo97.medical_clinic.facade.UserFacade;
 import com.github.erneo97.medical_clinic.mapper.VisitMapper;
 import com.github.erneo97.medical_clinic.model.Doctor;
 import com.github.erneo97.medical_clinic.model.Patient;
@@ -40,22 +39,20 @@ class VisitServiceTest {
     private DoctorService doctorService;
     @Mock
     private PatientService patientService;
-    @Mock
-    private UserFacade userFacade;
     private VisitService visitService;
 
     @BeforeEach
     void setUp() {
         Clock clock = Clock.fixed(NOW.toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
         VisitMapper visitMapper = Mappers.getMapper(VisitMapper.class);
-        visitService = new VisitService(visitRepository, visitMapper, userFacade, clock);
+        visitService = new VisitService(visitRepository, visitMapper, doctorService, patientService, clock);
     }
 
     @Test
     void create_startInPast_throwsInvalidVisitException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.minusMinutes(15), NOW.plusMinutes(45));
-        when(userFacade.doctorExistsById(1L)).thenReturn(true);
+        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(InvalidVisitException.class, () -> visitService.create(command));
@@ -69,7 +66,7 @@ class VisitServiceTest {
     void create_startNotOnFullQuarterHour_throwsInvalidVisitException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(20), NOW.plusMinutes(30));
-        when(userFacade.doctorExistsById(1L)).thenReturn(true);
+        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(InvalidVisitException.class, () -> visitService.create(command));
@@ -84,7 +81,7 @@ class VisitServiceTest {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(40));
 
-        when(userFacade.doctorExistsById(1L)).thenReturn(true);
+        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(
@@ -102,7 +99,7 @@ class VisitServiceTest {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(45));
 
-        when(userFacade.doctorExistsById(1L)).thenReturn(false);
+        when(doctorService.existsById(1L)).thenReturn(false);
 
         // when
         DoctorNotFoundException exception = assertThrows(
@@ -121,7 +118,7 @@ class VisitServiceTest {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(45));
 
-        when(userFacade.doctorExistsById(1L)).thenReturn(true);
+        when(doctorService.existsById(1L)).thenReturn(true);
         when(visitRepository.existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(1L, command.endsAt(), command.startsAt())).thenReturn(true);
 
         // when
@@ -146,9 +143,9 @@ class VisitServiceTest {
         doctor.setId(doctorId);
         VisitCreateCommand command = new VisitCreateCommand(doctorId, NOW, NOW.plusMinutes(45));
 
-        when(userFacade.doctorExistsById(doctorId)).thenReturn(true);
+        when(doctorService.existsById(doctorId)).thenReturn(true);
         when(visitRepository.existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(doctorId, command.endsAt(), command.startsAt())).thenReturn(false);
-        when(userFacade.findDoctorById(doctorId)).thenReturn(doctor);
+        when(doctorService.getDoctorById(doctorId)).thenReturn(doctor);
         when(visitRepository.save(any(Visit.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // when
@@ -195,7 +192,7 @@ class VisitServiceTest {
         Visit visit = createFutureVisit();
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
-        when(userFacade.findPatientById(patientId)).thenThrow(new PatientNotFoundException(patientId));
+        when(patientService.findById(patientId)).thenThrow(new PatientNotFoundException(patientId));
 
         // when
         assertThrows(
@@ -220,7 +217,7 @@ class VisitServiceTest {
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
 
-        when(userFacade.findPatientById(patientId)).thenReturn(newPatient);
+        when(patientService.findById(patientId)).thenReturn(newPatient);
 
         // when
         VisitAlreadyBookedException exception = assertThrows(VisitAlreadyBookedException.class, () -> visitService.bookVisit(visitId, patientId)
@@ -242,7 +239,7 @@ class VisitServiceTest {
         visit.setEndsAt(NOW.minusMinutes(15));
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
-        when(userFacade.findPatientById(patientId)).thenReturn(patient);
+        when(patientService.findById(patientId)).thenReturn(patient);
 
         // when
         VisitInPastException exception = assertThrows(
@@ -264,7 +261,7 @@ class VisitServiceTest {
         Visit visit = createFutureVisit();
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
-        when(userFacade.findPatientById(patientId)).thenReturn(patient);
+        when(patientService.findById(patientId)).thenReturn(patient);
 
         // when
         Visit result = visitService.bookVisit(visitId, patientId);
