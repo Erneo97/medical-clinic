@@ -16,13 +16,10 @@ import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import java.time.Clock;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -34,18 +31,16 @@ class VisitBookingFacadeTest {
     private DoctorService doctorService;
     @Mock
     private VisitService visitService;
-    @MockitoBean
-    private Clock clock;
 
-    private VisitBookingFacade facasde;
+    private VisitBookingFacade facade;
 
     @BeforeEach
     void setUp() {
-        facasde = new VisitBookingFacade(patientService, doctorService, visitService,
+        facade = new VisitBookingFacade(patientService, doctorService, visitService,
                 Mappers.getMapper(VisitMapper.class),
                 Mappers.getMapper(DoctorMapper.class),
                 Mappers.getMapper(PatientMapper.class));
-    }
+        }
 
 
     @Test
@@ -80,7 +75,7 @@ class VisitBookingFacadeTest {
         when(visitService.countFreeSlots(doctorId, visitStartsAt.toLocalDate())).thenReturn(4L);
 
         // when
-        BookingSummaryDto summaryDto = facasde.book(visitId, patientId);
+        BookingSummaryDto summaryDto = facade.book(visitId, patientId);
 
         // then
         InOrder inOrder = Mockito.inOrder(visitService);

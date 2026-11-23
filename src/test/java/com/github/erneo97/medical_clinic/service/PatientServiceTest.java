@@ -124,7 +124,7 @@ class PatientServiceTest {
         Patient p1 = Patient.builder().id(1L).lastName("Antracyt").build();
         Patient p2 = Patient.builder().id(2L).lastName("Antropolog").build();
 
-        when(patientService.searchByName("an"))
+        when(patientRepository.searchByName("an"))
                 .thenReturn(List.of(p1, p2));
         // when
         List<Patient> result = patientService.searchByName("an");
