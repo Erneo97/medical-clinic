@@ -46,7 +46,7 @@ import java.util.List;
 @WebMvcTest(VisitController.class)
 @Import({VisitMapperImpl.class, SecurityConfig.class})
 @WithMockUser(roles = "PATIENT")
-class VisitControllerTest {
+class VisitControllerWebMvcTest {
     @Autowired
     private MockMvc mockMvc;
 
@@ -145,7 +145,7 @@ class VisitControllerTest {
                 3));
 
         // when + then
-        mockMvc.perform(patch(String.format("/visits/%s/book/%s", visitId, patientId)))
+        mockMvc.perform(patch(String.format("/visits/%s/reservation/%s", visitId, patientId)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.visit.id").value(visitId))
                 .andExpect(jsonPath("$.patient.firstName").value("Anna"))
@@ -160,7 +160,7 @@ class VisitControllerTest {
         when(facade.book(any(), any())).thenThrow(new VisitAlreadyBookedException("This visit is already booked"));
 
         // when + then
-        mockMvc.perform(patch("/visits/3/book/44"))
+        mockMvc.perform(patch("/visits/3/reservation/44"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail")
                         .value("This visit is already booked"));
@@ -169,12 +169,13 @@ class VisitControllerTest {
     @Test
     void bookVisit_patientNotExists_return404() throws Exception {
         // given
-        when(facade.book(any(), any())).thenThrow(new PatientNotFoundException("Patient not found"));
+        String email = "test@test.com";
+        when(facade.book(any(), any())).thenThrow(new PatientNotFoundException(email));
 
         // when + then
-        mockMvc.perform(patch("/visits/3/book/44"))
+        mockMvc.perform(patch("/visits/3/reservation/44"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail")
-                        .value("Patient not found"));
+                        .value(String.format("Patient with email '%s' not exists", email)));
     }
 }

@@ -74,7 +74,7 @@ public class VisitService {
         if (visit.isInPastAccordingClock(clock)) {
             throw new VisitInPastException("The visit has already taken place");
         }
-        Patient patient = patientService.findById(id);
+        Patient patient = patientService.findById(patientId);
         visit.setPatient(patient);
         log.info("visit is booked {} by {}", visit.getId(), visit.getPatient().getId());
         return visit;

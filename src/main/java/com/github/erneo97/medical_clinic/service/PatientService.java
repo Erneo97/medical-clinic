@@ -52,7 +52,6 @@ public class PatientService {
         // Wymaga dostępu do innych pacjentów, dlatego znajduje się w serwisie.
         // Walidację formalną danych wejściowych wykonuje już @Valid.
         if (userService.existsByEmailIgnoreCase(command.email())) {
-
             throw new PatientAlreadyExistsException("Patient with email already exists");
         }
         User newUser = User.builder()

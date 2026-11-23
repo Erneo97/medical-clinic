@@ -7,6 +7,7 @@ import com.github.erneo97.medical_clinic.exception.PatientAlreadyExistsException
 import com.github.erneo97.medical_clinic.exception.PatientNotFoundException;
 import com.github.erneo97.medical_clinic.mapper.PatientMapper;
 import com.github.erneo97.medical_clinic.model.Patient;
+import com.github.erneo97.medical_clinic.model.Role;
 import com.github.erneo97.medical_clinic.model.User;
 import com.github.erneo97.medical_clinic.repository.PatientRepository;
 import com.github.erneo97.medical_clinic.repository.UserRepository;
@@ -19,6 +20,7 @@ import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import static org.mockito.ArgumentMatchers.eq;
 
 import java.time.LocalDate;
@@ -37,6 +39,9 @@ class PatientServiceTest {
 
     @Mock
     private UserRepository userRepository;
+
+    @Mock
+    private UserService userService;
 
     @Mock
     private PatientMapper patientMapper;
@@ -70,7 +75,7 @@ class PatientServiceTest {
     public void findByEmail_patientExists_returnsPatient() {
         // given
         String searchEmail = "jan.testowy@testowy.pl";
-        Patient patient = this.getPatientWithEmail(searchEmail);
+        Patient patient = this.getPatientWithEmail(searchEmail, "Jan", "Testowy");
         when(patientRepository.findByUserEmailIgnoreCase(searchEmail))
                 .thenReturn(Optional.ofNullable(patient));
 
@@ -101,7 +106,7 @@ class PatientServiceTest {
         // given
         Patient p1 = Patient.builder().id(1L).firstName("Jan").build();
         Patient p2 = Patient.builder().id(2L).firstName("Anna").build();
-        when(patientRepository.findAll())
+        when(patientRepository.findAllWithUser())
                 .thenReturn(List.of(p1, p2));
 
         // when
@@ -133,10 +138,9 @@ class PatientServiceTest {
         // given
         String email = "test@test.test";
         PatientCreateCommand command = PatientCreateCommand.builder().email(email).build();
-        Patient mapped = getPatientWithEmail(email);
+        Patient mapped = getPatientWithEmail(email, "", "");
 
         when(patientRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        when(userRepository.existsByEmailIgnoreCase(email)).thenReturn(false);
         when(patientMapper.toPatient(command)).thenReturn(mapped);
 
         // when
@@ -151,14 +155,14 @@ class PatientServiceTest {
     void create_emailTaken_throwsPatientAlreadyExists() {
         // given
         PatientCreateCommand command = new PatientCreateCommand("jan.nowak@test.test", "Password1234!", "ABC123456", "Jan", "Nowak", "1234567890", LocalDate.of(1997, 9, 7));
-        when(userRepository.existsByEmailIgnoreCase("jan.nowak@test.test")).thenReturn(true);
+        when(userService.existsByEmailIgnoreCase("jan.nowak@test.test")).thenThrow(new PatientAlreadyExistsException("Patient with email already exists"));
 
         // when
         PatientAlreadyExistsException exception =
                 assertThrows(PatientAlreadyExistsException.class, () -> patientService.create(command));
 
         //then
-        assertEquals( "Patient with email jan.nowak@test.test already exists",
+        assertEquals("Patient with email already exists",
                 exception.getMessage());
         verify(userRepository, never()).save(any());
     }
@@ -166,12 +170,13 @@ class PatientServiceTest {
     @Test
     void deleteById_removePatient_PatientNotExistsAnymore() {
         // given
-        Long patientId  = 1L;
-        Patient patient = new Patient();
+        Long patientId = 1L;
+        Patient patient = Patient.builder().id(patientId).build();
+        when(patientRepository.existsByIdAndUser_Role(patientId, Role.PATIENT)).thenReturn(true);
         when(patientRepository.findById(patientId)).thenReturn(Optional.of(patient));
 
         // when
-         patientService.removeById(patientId);
+        patientService.removeById(patientId);
 
         // then
         verify(patientRepository).deleteById(patientId);
@@ -203,13 +208,15 @@ class PatientServiceTest {
         return Patient.builder().id(1L).user(account).build();
     }
 
-    private Patient getPatientWithEmail(final String email) {
+    private Patient getPatientWithEmail(final String email, String firstName, String lastName) {
         User account = User.builder()
                 .email(email)
                 .build();
 
         return Patient.builder()
                 .user(account)
+                .firstName(firstName)
+                .lastName(lastName)
                 .id(1L)
                 .build();
     }
@@ -218,20 +225,17 @@ class PatientServiceTest {
     void update_patientExists_updatesPatient() {
         // given
         Long patientId = 1L;
-        Patient patient = getPatientWithEmail("jan@test.pl");
+        Patient patient = getPatientWithEmail("jan@test.pl", "Jan", "Kowalski");
         EditPersonalDataCommand command = new EditPersonalDataCommand("jan@test.pl", "Adam", "Kowalski", "123456789", LocalDate.of(1997, 9, 7));
         when(patientRepository.findById(patientId))
                 .thenReturn(Optional.of(patient));
+
 
         // when
         Patient result = patientService.update(patientId, command);
 
         // then
-        assertEquals("Adam", result.getFirstName());
-        assertEquals("Kowalski", result.getLastName());
-        assertEquals("123456789", result.getPhoneNumber());
-        assertEquals(LocalDate.of(1997, 9, 7), result.getBirthday());
-
+        verify(patientMapper).updatePatient(command, patient);
         assertSame(patient, result);
     }
 

@@ -52,7 +52,6 @@ class VisitServiceTest {
     void create_startInPast_throwsInvalidVisitException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.minusMinutes(15), NOW.plusMinutes(45));
-        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(InvalidVisitException.class, () -> visitService.create(command));
@@ -66,7 +65,6 @@ class VisitServiceTest {
     void create_startNotOnFullQuarterHour_throwsInvalidVisitException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(20), NOW.plusMinutes(30));
-        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(InvalidVisitException.class, () -> visitService.create(command));
@@ -80,8 +78,6 @@ class VisitServiceTest {
     void create_durationNotMultipleOf15Minutes_throwsInvalidVisitException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(40));
-
-        when(doctorService.existsById(1L)).thenReturn(true);
 
         // when
         InvalidVisitException exception = assertThrows(
@@ -98,8 +94,7 @@ class VisitServiceTest {
     void create_doctorNotExists_throwsDoctorNotFoundException() {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(45));
-
-        when(doctorService.existsById(1L)).thenReturn(false);
+        when(doctorService.getDoctorById(1L)).thenThrow(new DoctorNotFoundException(1L));
 
         // when
         DoctorNotFoundException exception = assertThrows(
@@ -108,7 +103,7 @@ class VisitServiceTest {
         );
 
         // then
-        assertEquals("Doctor Not Found with ID: 1", exception.getMessage());
+        assertEquals("Doctor not found with id 1", exception.getMessage());
 
         verify(visitRepository, never()).save(any());
     }
@@ -118,7 +113,6 @@ class VisitServiceTest {
         // given
         VisitCreateCommand command = new VisitCreateCommand(1L, NOW.plusMinutes(15), NOW.plusMinutes(45));
 
-        when(doctorService.existsById(1L)).thenReturn(true);
         when(visitRepository.existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(1L, command.endsAt(), command.startsAt())).thenReturn(true);
 
         // when
@@ -143,7 +137,6 @@ class VisitServiceTest {
         doctor.setId(doctorId);
         VisitCreateCommand command = new VisitCreateCommand(doctorId, NOW, NOW.plusMinutes(45));
 
-        when(doctorService.existsById(doctorId)).thenReturn(true);
         when(visitRepository.existsByDoctorIdAndStartsAtBeforeAndEndsAtAfter(doctorId, command.endsAt(), command.startsAt())).thenReturn(false);
         when(doctorService.getDoctorById(doctorId)).thenReturn(doctor);
         when(visitRepository.save(any(Visit.class))).thenAnswer(invocation -> invocation.getArgument(0));
@@ -217,8 +210,6 @@ class VisitServiceTest {
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
 
-        when(patientService.findById(patientId)).thenReturn(newPatient);
-
         // when
         VisitAlreadyBookedException exception = assertThrows(VisitAlreadyBookedException.class, () -> visitService.bookVisit(visitId, patientId)
         );
@@ -239,7 +230,6 @@ class VisitServiceTest {
         visit.setEndsAt(NOW.minusMinutes(15));
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
-        when(patientService.findById(patientId)).thenReturn(patient);
 
         // when
         VisitInPastException exception = assertThrows(
@@ -257,7 +247,7 @@ class VisitServiceTest {
         // given
         Long visitId = 1L;
         Long patientId = 2L;
-        Patient patient = new Patient();
+        Patient patient = Patient.builder().id(patientId).build();
         Visit visit = createFutureVisit();
 
         when(visitRepository.findById(visitId)).thenReturn(Optional.of(visit));
