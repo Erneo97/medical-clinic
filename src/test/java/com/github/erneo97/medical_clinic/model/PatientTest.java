@@ -14,13 +14,13 @@ class PatientTest {
         // given
         Patient patient = new Patient();
         Set<Patient> patients = new HashSet<>();
+        patients.add(patient);
 
         // when
-        patients.add(patient);
         patient.setId(42L);
 
         // then
-        assertThat(patients).contains(patient);
+        assertThat(patients.contains(patient)).isTrue();
     }
 
     @Test

@@ -2,7 +2,7 @@ package com.github.erneo97.medical_clinic.model;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
 
 class DoctorTest {
 
@@ -14,11 +14,16 @@ class DoctorTest {
 
         // when
         doctor.addFacility(facility);
-        doctor.removeFacility(facility);
-        facility.setId(1L);
 
         // then
-        assertTrue(doctor.getFacilities().isEmpty());
+        assertThat(doctor.getFacilities()).containsExactly(facility);
+        assertThat(facility.getDoctors()).containsExactly(doctor);
 
+        // when
+        doctor.removeFacility(facility);
+
+        // then
+        assertThat(facility.getDoctors()).isEmpty();
+        assertThat(doctor.getFacilities()).isEmpty();
     }
 }
