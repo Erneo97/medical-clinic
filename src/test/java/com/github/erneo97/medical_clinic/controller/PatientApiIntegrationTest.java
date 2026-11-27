@@ -52,7 +52,6 @@ class PatientApiIntegrationTest {
                         {
                           "email":"jan.kowal@example.com",
                           "password":"JavaJ3stSuper!",
-                          "idCardNo":"ABC344555",
                           "firstName":"Jan",
                           "lastName":"Nowak",
                           "phoneNumber":"533600706",
