@@ -17,14 +17,14 @@ Kryteria akceptacji:
 Utwórz pakiet `repository`, a w nim klasę `InMemoryPatientRepository` i oznacz ją
 adnotacją `@Repository`. Trzymaj pacjentów na liście w pamięci, a kolejne identyfikatory
 nadawaj licznikiem `AtomicLong` zaczynającym od jedynki. Napisz metody: `findAll`,
-`findById` i `findByEmail` (dwie ostatnie zwracają `Optional<Patient>`), `save` (nadaje `id`,
+`findById` i `findByEmailIgnoreCase` (dwie ostatnie zwracają `Optional<Patient>`), `save` (nadaje `id`,
 gdy pacjent go nie ma) oraz `deleteById`, która zwraca `boolean`. Jeśli czas goni, zrób
-najpierw `findAll`, `findById` i `save`; `findByEmail` i `deleteById` dokończysz w domu.
+najpierw `findAll`, `findById` i `save`; `findByEmailIgnoreCase` i `deleteById` dokończysz w domu.
 
 Kryteria akceptacji:
 - [x] nad klasą stoi `@Repository`
 - [x] pola listy i licznika są `private final`
-- [x] `findById` i `findByEmail` zwracają `Optional`, nie `null`
+- [x] `findById` i `findByEmailIgnoreCase` zwracają `Optional`, nie `null`
 - [x] `findAll` zwraca kopię listy, a nie listę trzymaną w repozytorium
 - [x] projekt się buduje
 

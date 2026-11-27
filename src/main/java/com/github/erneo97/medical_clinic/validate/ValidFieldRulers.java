@@ -22,7 +22,7 @@ public class ValidFieldRulers {
 
     public static final String AGE_PAST_MESSAGE = "birth date must be in the past";
 
-    public static final String NOT_BLANK_MESSAGE = "must not be blank";
+    public static final String NOT_BLANK_MESSAGE = "field must not be blank";
 
     public static final String FILED_IS_REQUIRED_MESSAGE = "field is required";
 

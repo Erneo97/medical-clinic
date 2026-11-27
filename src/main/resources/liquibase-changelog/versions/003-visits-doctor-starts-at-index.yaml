@@ -1,0 +1,29 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20
+      author: erneo97
+      changes:
+        - createIndex:
+            tableName: visits
+            indexName: idx_visits_doctor_starts_at
+            columns:
+              - column:
+                  name: doctor_id
+              - column:
+                  name: starts_at
+      rollback:
+        - dropIndex:
+            tableName: visits
+            indexName: idx_visits_doctor_starts_at
+  - changeSet:
+      id: 21
+      author: erneo97
+      changes:
+        - addUniqueConstraint:
+            tableName: visits
+            columnNames: doctor_id, starts_at
+            constraintName: uq_visits_doctor_starts_at
+      rollback:
+        - dropUniqueConstraint:
+            tableName: visits
+            constraintsName: uq_visits_doctor_starts_at

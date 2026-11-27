@@ -7,8 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MedicalClinicApplication {
 
 	public static void main(String[] args) {
-		var context = SpringApplication.run(MedicalClinicApplication.class, args);
-//		context.getBean(VisitReminderService.class).remind("anna.kowalska@example.com");
+		SpringApplication.run(MedicalClinicApplication.class, args);
 	}
 
 }
